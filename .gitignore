@@ -1,0 +1,56 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+tools/nodejs/
+
+# Data & models (large, not committed — see docs/installation.md for how to obtain)
+datasets/raw/
+datasets/processed/
+models/weights/*.pt
+models/weights/*.pth
+models/onnx/*.onnx
+models/onnx/*.onnx.data
+
+# Logs, exports, reports (generated at runtime)
+logs/*.log
+exports/*
+reports/generated/
+!exports/.gitkeep
+
+# Licensing — NEVER commit the private signing key or any issued license.
+# config/license_public_key.pem IS meant to be committed (it ships with the
+# app); everything below is developer-only or per-installation and must not
+# be. See docs/licensing_guide.md.
+dev_keys/
+issued_licenses/
+config/license.lic
+config/*.lic
+config/.license_clock_state.json
+
+# Env / secrets
+.env
+*.local
+
+# face_recognition_demo (self-contained demo, not part of the main project)
+face_recognition_demo/data/
+face_recognition_demo/model/
+face_recognition_demo/outputs/
+
+# Build output (bundled standalone app incl. Python/PyTorch runtime — huge,
+# not source, and trips GitHub's 100MB-per-file limit)
+dist_build/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

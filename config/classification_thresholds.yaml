@@ -1,0 +1,53 @@
+# Crack classification thresholds (millimetres of average width).
+# These are configurable, editable defaults based on common structural-inspection
+# conventions (e.g. ACI 224R guidance bands) — not hardcoded in application code.
+# Values are inclusive lower bounds; a crack is classified by the highest band
+# its average width meets.
+#
+# Adjust these after calibration if your inspection standard differs.
+
+classes:
+  - name: microcrack
+    min_width_mm: 0.0
+    max_width_mm: 0.05
+    description: "Sub-visible to barely visible crack, typically only detectable via image analysis."
+  - name: hairline
+    min_width_mm: 0.05
+    max_width_mm: 0.3
+    description: "Fine surface crack, visible on close inspection, generally non-structural."
+  - name: fine
+    min_width_mm: 0.3
+    max_width_mm: 1.0
+    description: "Visible crack, may warrant monitoring depending on context."
+  - name: macro
+    min_width_mm: 1.0
+    max_width_mm: null
+    description: "Wide crack, potential structural significance — flag for inspection."
+
+# Default pixel-to-millimetre calibration, overridden per-image when the user
+# supplies a calibration reference (known object width or manual px/mm entry).
+default_calibration:
+  px_per_mm: null # null = uncalibrated; measurements reported in pixels only
+
+# Fallback classification bands used ONLY when an image has no calibration
+# (no px_per_mm available). These are relative pixel-width bands, not a
+# physical measurement — deliberately not presented as millimetres, since we
+# have no real basis for a px->mm conversion without calibration. Provide
+# calibration for a physically meaningful classification; this exists so the
+# system still gives a usable (clearly-labeled-as-uncalibrated) answer rather
+# than refusing to classify at all. Tuned against this project's training
+# resolution (384px, images typically covering a ~200-400mm field of view).
+uncalibrated_pixel_thresholds:
+  classes:
+    - name: microcrack
+      min_width_px: 0.0
+      max_width_px: 1.5
+    - name: hairline
+      min_width_px: 1.5
+      max_width_px: 4.0
+    - name: fine
+      min_width_px: 4.0
+      max_width_px: 10.0
+    - name: macro
+      min_width_px: 10.0
+      max_width_px: null

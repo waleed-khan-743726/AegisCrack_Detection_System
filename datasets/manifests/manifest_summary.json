@@ -1,0 +1,13 @@
+{
+  "total": 9696,
+  "by_source": {
+    "crackseg9k": 9159,
+    "deepcrack": 537
+  },
+  "by_split": {
+    "test": 876,
+    "train": 7654,
+    "val": 929,
+    "hairline_val": 237
+  }
+}

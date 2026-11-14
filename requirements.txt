@@ -1,0 +1,45 @@
+# Concrete Crack Detection & Analysis System
+# Local (offline, CPU-only) inference/backend environment.
+# Verified against Python 3.14.3 on this machine (2026-07). If you're on an
+# older Python (3.10-3.13) these same pins install cleanly too.
+#
+# NOTE: the Colab training notebook (training/notebooks/) pins its own GPU
+# torch build separately — do not use this file there.
+
+# --- Deep learning inference (CPU) ---
+torch==2.13.0
+torchvision==0.28.0
+segmentation-models-pytorch>=0.4
+onnxruntime>=1.20
+
+# --- Image processing ---
+opencv-python-headless>=4.10
+albumentations>=1.4
+scikit-image>=0.24
+scipy>=1.14
+numpy>=1.26
+pillow>=10.4
+
+# --- Backend API ---
+fastapi>=0.115
+uvicorn[standard]>=0.32
+python-multipart>=0.0.12
+pydantic>=2.9
+
+# --- Reports ---
+reportlab>=4.2
+openpyxl>=3.1
+pandas>=2.2
+matplotlib>=3.9
+
+# --- Testing ---
+pytest>=8.3
+httpx>=0.27
+
+# --- Data pipeline / tooling ---
+requests>=2.32
+tqdm>=4.66
+pyyaml>=6.0
+
+# --- Licensing (Ed25519 signing/verification) ---
+cryptography>=42.0

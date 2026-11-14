@@ -1,0 +1,80 @@
+{
+  "architecture": "unet_resnet34",
+  "architecture_details": {
+    "cls_name": "Unet",
+    "encoder_name": "resnet34",
+    "attention": null
+  },
+  "loss": "dice",
+  "preprocessing_pipeline": "illumination_clahe",
+  "augmentation_policy": "none",
+  "hyperparameters": {
+    "lr": 0.00011756010900231849,
+    "weight_decay": 1.329652145729951e-05,
+    "optimizer_name": "adamw",
+    "scheduler_name": "cosine",
+    "batch_size": 8
+  },
+  "image_size": 384,
+  "normalization": {
+    "mean": [
+      0.48500001430511475,
+      0.4560000002384186,
+      0.4059999883174896
+    ],
+    "std": [
+      0.2290000021457672,
+      0.2240000069141388,
+      0.22499999403953552
+    ]
+  },
+  "ablation_results": {
+    "architecture_bakeoff": {
+      "unet_resnet34": 0.7279004454612732,
+      "unet_effb0_scse": 0.7025818824768066,
+      "deeplabv3plus_resnet50": 0.7221091389656067
+    },
+    "loss_ablation": {
+      "dice": 0.7318917512893677,
+      "bce": 0.7211028337478638,
+      "focal": 0.6865418553352356,
+      "tversky": 0.7029885053634644,
+      "lovasz": 0.4729832410812378,
+      "combo_dice_bce": 0.7267323136329651
+    },
+    "preprocessing_ablation": {
+      "raw": 0.6591061949729919,
+      "clahe_only": 0.7149023413658142,
+      "clahe_bilateral": 0.7172660231590271,
+      "illumination_clahe": 0.7267003059387207
+    },
+    "augmentation_ablation": {
+      "none": 0.7426403760910034,
+      "geometric_only": 0.715010941028595,
+      "standard": 0.7163845896720886,
+      "full": 0.72211092710495
+    }
+  },
+  "final_metrics": {
+    "test_split": {
+      "dice": 0.7850296497344971,
+      "iou": 0.6461306810379028,
+      "precision": 0.7787341475486755,
+      "recall": 0.791427731513977
+    },
+    "hairline_val_split": {
+      "dice": 0.8148878216743469,
+      "iou": 0.6876040101051331,
+      "precision": 0.814425528049469,
+      "recall": 0.8153507113456726
+    },
+    "best_epoch": 11,
+    "full_dataset_best_val_dice": 0.775169312953949
+  },
+  "trained_on": {
+    "train_images": 7664,
+    "val_images": 868,
+    "test_images": 927,
+    "hairline_val_images": 237
+  }
+}

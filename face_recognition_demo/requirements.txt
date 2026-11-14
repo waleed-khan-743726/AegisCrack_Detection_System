@@ -1,0 +1,4 @@
+# Extra packages needed on top of the main project's requirements.txt
+# (numpy, scipy, matplotlib, pillow are already installed there).
+scikit-learn>=1.5
+joblib>=1.4
