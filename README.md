@@ -31,7 +31,7 @@ The system is intended as an inspection-support tool. It does not replace profes
 ## 2. Project Overview
 
 | Component | Implementation |
-|---|---|
+
 | Learning paradigm | Supervised learning |
 | Task | Semantic image segmentation |
 | Dataset | CrackSeg9k + DeepCrack |
