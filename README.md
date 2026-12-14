@@ -1,5 +1,5 @@
 # Concrete Crack Detection & Analysis System
-### End-to-End Computer Vision | Deep Learning | Model Deployment | Infrastructure Inspection
+### End-to-End Computer Vision | Deep Learning | Model Deployment | Infrastructure Inspection | Neural Network 
 
 An offline machine learning application for detecting, segmenting, and analyzing concrete cracks from real-world images.
 
