@@ -1,6 +1,6 @@
 # Concrete Crack Detection & Analysis System
 # Local (offline, CPU-only) inference/backend environment.
-# Verified against Python 3.14.3 on this machine (2026-07). If you're on an
+# Verified against Python 3.14.3 on this machine (2026-07). 
 # older Python (3.10-3.13) these same pins install cleanly too.
 #
 # NOTE: the Colab training notebook (training/notebooks/) pins its own GPU
