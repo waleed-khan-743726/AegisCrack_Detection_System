@@ -62,7 +62,7 @@ The segmentation masks provide supervision by identifying which pixels belong to
 
 ### Data preparation pipeline
 
-1. Dataset acquisition and source verification
+1. Dataset and source verification
 2. Image-mask pairing
 3. Dataset manifest construction
 4. Image and mask validation
