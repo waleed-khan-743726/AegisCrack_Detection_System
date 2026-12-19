@@ -110,7 +110,6 @@ The final architecture, loss configuration, and training settings are recorded i
 - `docs/model_architecture.md`
 - `config/training_config.json`
 
----
 
 ## 5. Model Experimentation
 
